@@ -5,6 +5,8 @@ interface Meetup {
   title: string;
   date: string;
   description: string;
+  speakerName: string;
+  speakerBio: string;
 }
 
 async function getMeetups(): Promise<Meetup[]> {
@@ -39,6 +41,10 @@ export default async function Home() {
                   <span className="text-sm text-gray-500 whitespace-nowrap">{meetup.date}</span>
                 </div>
                 <p className="text-gray-600">{meetup.description}</p>
+                <div className="mt-1 rounded-lg bg-gray-50 border border-gray-200 p-3">
+                  <p className="text-sm font-medium text-gray-900">Speaker: {meetup.speakerName}</p>
+                  <p className="text-sm text-gray-600 mt-1">{meetup.speakerBio}</p>
+                </div>
                 <Link
                   href={`/rsvp/${meetup.id}`}
                   className="mt-2 self-start inline-block bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"

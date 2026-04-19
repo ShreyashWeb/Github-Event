@@ -5,6 +5,8 @@ export const MeetupSchema = z.object({
   title: z.string(),
   date: z.string(),
   description: z.string(),
+  speakerName: z.string(),
+  speakerBio: z.string(),
 });
 
 export type Meetup = z.infer<typeof MeetupSchema>;

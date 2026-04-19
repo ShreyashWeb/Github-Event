@@ -12,6 +12,8 @@ model Meetup {
   title       String
   date        String
   description String
+  speakerName String @default("TBA")
+  speakerBio  String @default("Speaker details coming soon.")
   rsvps       Rsvp[]
 }
 
@@ -20,5 +22,9 @@ model Rsvp {
   meetupId Int
   name     String
   email    String
+  bio      String @default("")
+  role     String @default("")
+  company  String @default("")
+  goals    String @default("")
   meetup   Meetup @relation(fields: [meetupId], references: [id])
 }

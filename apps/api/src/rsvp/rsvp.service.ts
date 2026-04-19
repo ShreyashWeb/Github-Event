@@ -12,6 +12,10 @@ export class RsvpService {
         meetupId: dto.meetupId,
         name: dto.name,
         email: dto.email,
+        bio: dto.bio,
+        role: dto.role,
+        company: dto.company,
+        goals: dto.goals,
       },
     });
   }
